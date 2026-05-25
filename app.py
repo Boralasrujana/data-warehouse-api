@@ -3,7 +3,6 @@ import psycopg2
 
 app = Flask(__name__)
 
-# DB connection
 def get_conn():
     return psycopg2.connect(
         host="localhost",
@@ -33,9 +32,7 @@ def customers():
     conn.close()
     return jsonify(data)
 
-# --------------------------
-# 2. Products API
-# --------------------------
+
 @app.route('/products', methods=['GET'])
 def products():
     conn = get_conn()
@@ -50,9 +47,6 @@ def products():
     conn.close()
     return jsonify(data)
 
-# --------------------------
-# 3. Sales API (JOIN)
-# --------------------------
 @app.route('/sales', methods=['GET'])
 def sales():
     conn = get_conn()
@@ -80,8 +74,6 @@ def sales():
 
     return jsonify(data)
 
-# --------------------------
-# Run app
-# --------------------------
+
 if __name__ == '__main__':
     app.run(debug=True)
